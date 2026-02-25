@@ -28,10 +28,13 @@ Take a PRD (markdown file or text) and convert it to `prd.json` in your ralph di
       "id": "US-001",
       "title": "[Story title]",
       "description": "As a [user], I want [feature] so that [benefit]",
-      "acceptanceCriteria": [
-        "Criterion 1",
-        "Criterion 2",
-        "Typecheck passes"
+      "acceptanceCriteria": ["Criterion 1", "Criterion 2", "Typecheck passes"],
+      "figma": [
+        { "mobile": "[figma_link]" },
+        { "tablet-portrait": "[figma_link]" },
+        { "tablet-landscape": "[figma_link]" },
+        { "laptop": "[figma_link]" },
+        { "desktop": "[figma_link]" }
       ],
       "priority": 1,
       "passes": false,
@@ -47,15 +50,17 @@ Take a PRD (markdown file or text) and convert it to `prd.json` in your ralph di
 
 **Each story must be completable in ONE Ralph iteration (one context window).**
 
-Ralph spawns a fresh Amp instance per iteration with no memory of previous work. If a story is too big, the LLM runs out of context before finishing and produces broken code.
+Ralph spawns a fresh Claude instance per iteration with no memory of previous work. If a story is too big, the LLM runs out of context before finishing and produces broken code.
 
 ### Right-sized stories:
+
 - Add a database column and migration
 - Add a UI component to an existing page
 - Update a server action with new logic
 - Add a filter dropdown to a list
 
 ### Too big (split these):
+
 - "Build the entire dashboard" - Split into: schema, queries, UI components, filters
 - "Add authentication" - Split into: schema, middleware, login UI, session handling
 - "Refactor the API" - Split into one story per endpoint or pattern
@@ -69,14 +74,17 @@ Ralph spawns a fresh Amp instance per iteration with no memory of previous work.
 Stories execute in priority order. Earlier stories must not depend on later ones.
 
 **Correct order:**
+
 1. Schema/database changes (migrations)
 2. Server actions / backend logic
 3. UI components that use the backend
 4. Dashboard/summary views that aggregate data
 
 **Wrong order:**
+
 1. UI component (depends on schema that does not exist yet)
-2. Schema change
+2. Backend logic
+3. Schema change
 
 ---
 
@@ -85,6 +93,7 @@ Stories execute in priority order. Earlier stories must not depend on later ones
 Each criterion must be something Ralph can CHECK, not something vague.
 
 ### Good criteria (verifiable):
+
 - "Add `status` column to tasks table with default 'pending'"
 - "Filter dropdown has options: All, Active, Completed"
 - "Clicking delete shows confirmation dialog"
@@ -92,24 +101,28 @@ Each criterion must be something Ralph can CHECK, not something vague.
 - "Tests pass"
 
 ### Bad criteria (vague):
+
 - "Works correctly"
 - "User can do X easily"
 - "Good UX"
 - "Handles edge cases"
 
 ### Always include as final criterion:
+
 ```
 "Typecheck passes"
 ```
 
 For stories with testable logic, also include:
+
 ```
 "Tests pass"
 ```
 
 ### For stories that change UI, also include:
+
 ```
-"Verify in browser using dev-browser skill"
+"Verify in browser using dev-browser skill, and figma MCP if appropriate"
 ```
 
 Frontend stories are NOT complete until visually verified. Ralph will use the dev-browser skill to navigate to the page, interact with the UI, and confirm changes work.
@@ -132,9 +145,11 @@ Frontend stories are NOT complete until visually verified. Ralph will use the de
 If a PRD has big features, split them:
 
 **Original:**
+
 > "Add user notification system"
 
 **Split into:**
+
 1. US-001: Add notifications table to database
 2. US-002: Create notification service for sending notifications
 3. US-003: Add notification bell icon to header
@@ -149,12 +164,18 @@ Each is one focused change that can be completed and verified independently.
 ## Example
 
 **Input PRD:**
+
 ```markdown
 # Task Status Feature
 
 Add ability to mark tasks with different statuses.
 
+## Figma mockup
+
+- https://figma.com/example-figma-link
+
 ## Requirements
+
 - Toggle between pending/in-progress/done on task list
 - Filter list by status
 - Show status badge on each task
@@ -162,6 +183,7 @@ Add ability to mark tasks with different statuses.
 ```
 
 **Output prd.json:**
+
 ```json
 {
   "project": "TaskApp",
@@ -185,11 +207,12 @@ Add ability to mark tasks with different statuses.
       "id": "US-002",
       "title": "Display status badge on task cards",
       "description": "As a user, I want to see task status at a glance.",
+      "figma": [{ "laptop": "https://figma.com/example-figma-link" }],
       "acceptanceCriteria": [
         "Each task card shows colored status badge",
         "Badge colors: gray=pending, blue=in_progress, green=done",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Verify in browser using dev-browser skill, and figma MCP if appropriate"
       ],
       "priority": 2,
       "passes": false,
@@ -199,12 +222,13 @@ Add ability to mark tasks with different statuses.
       "id": "US-003",
       "title": "Add status toggle to task list rows",
       "description": "As a user, I want to change task status directly from the list.",
+      "figma": [{ "laptop": "https://figma.com/example-figma-link" }],
       "acceptanceCriteria": [
         "Each row has status dropdown or toggle",
         "Changing status saves immediately",
         "UI updates without page refresh",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Verify in browser using dev-browser skill, and figma MCP if appropriate"
       ],
       "priority": 3,
       "passes": false,
@@ -214,11 +238,12 @@ Add ability to mark tasks with different statuses.
       "id": "US-004",
       "title": "Filter tasks by status",
       "description": "As a user, I want to filter the list to see only certain statuses.",
+      "figma": [{ "laptop": "https://figma.com/example-figma-link" }],
       "acceptanceCriteria": [
         "Filter dropdown: All | Pending | In Progress | Done",
         "Filter persists in URL params",
         "Typecheck passes",
-        "Verify in browser using dev-browser skill"
+        "Verify in browser using dev-browser skill, and figma MCP if appropriate"
       ],
       "priority": 4,
       "passes": false,
@@ -253,6 +278,6 @@ Before writing prd.json, verify:
 - [ ] Each story is completable in one iteration (small enough)
 - [ ] Stories are ordered by dependency (schema to backend to UI)
 - [ ] Every story has "Typecheck passes" as criterion
-- [ ] UI stories have "Verify in browser using dev-browser skill" as criterion
+- [ ] UI stories have "Verify in browser using dev-browser skill, and figma MCP if appropriate" as criterion
 - [ ] Acceptance criteria are verifiable (not vague)
 - [ ] No story depends on a later story

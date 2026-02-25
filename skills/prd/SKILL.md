@@ -52,7 +52,9 @@ Ask only critical questions where the initial prompt is ambiguous. Focus on:
    D. Just the UI
 ```
 
-This lets users respond with "1A, 2C, 3B" for quick iteration. Remember to indent the options.
+This lets users respond with "1A, 2C, 3B" for quick iteration.
+
+Remember to indent the options for clarity, this is important.
 
 ---
 
@@ -70,15 +72,15 @@ Specific, measurable objectives (bullet list).
 
 ### 3. User Stories
 
-Each story needs:
+Each story at a minimum needs:
 
 - **Title:** Short descriptive name
 - **Description:** "As a [user], I want [feature] so that [benefit]"
 - **Acceptance Criteria:** Verifiable checklist of what "done" means
 
-Each story should be small enough to implement in one focused session.
+Each story should be small enough to implement in one focused session. This is important. If a task feels too large, break it into subtasks.
 
-If a task feels too large, break it into subtasks
+A story might also contain links to figma documents that are relevant to the story. This field should only be present if provided by the user.
 
 **Format:**
 
@@ -87,18 +89,26 @@ If a task feels too large, break it into subtasks
 
 **Description:** As a [user], I want [feature] so that [benefit].
 
+**Figma Implementation**
+
+- Mobile: https://www.figma.com/design/example-figma-link&m=dev
+- Tablet (portrait): https://www.figma.com/design/example-figma-link&m=dev
+- Tablet (landscape): https://www.figma.com/design/example-figma-link&m=dev
+- Laptop: https://www.figma.com/design/example-figma-link&m=dev
+- Desktop: https://www.figma.com/design/example-figma-link&m=dev
+
 **Acceptance Criteria:**
 
 - [ ] Specific verifiable criterion
 - [ ] Another criterion
 - [ ] Typecheck/lint passes
-- [ ] **[UI stories only]** Verify in browser using dev-browser skill
+- [ ] **[UI stories only]** Verify in browser using dev-browser skill, and figma MCP if appropriate
 ```
 
 **Important:**
 
 - Acceptance criteria must be verifiable, not vague. "Works correctly" is bad. "Button shows confirmation dialog before deleting" is good.
-- **For any story with UI changes:** Always include "Verify in browser using dev-browser skill" as acceptance criteria. This ensures visual verification of frontend work.
+- **For any story with UI / Frontend changes:** ALWAYS include "Verify in browser using dev-browser skill, and figma MCP if appropriate" as acceptance criteria. This ensures visual verification of frontend work.
 
 ### 4. Functional Requirements
 
@@ -116,14 +126,14 @@ What this feature will NOT include. Critical for managing scope.
 ### 6. Design Considerations (Optional)
 
 - UI/UX requirements
-- Link to mockups if available
 - Relevant existing components to reuse
 
 ### 7. Technical Considerations (Optional)
 
 - Known constraints or dependencies
 - Integration points with existing systems
-- Performance requirements
+- Performance (LCP, FCP, TBT)
+- Accessibility requirements
 
 ### 8. Success Metrics
 
@@ -195,7 +205,7 @@ Add priority levels to tasks so users can focus on what matters most. Tasks can 
 - [ ] Each task card shows colored priority badge (red=high, yellow=medium, gray=low)
 - [ ] Priority visible without hovering or clicking
 - [ ] Typecheck passes
-- [ ] Verify in browser using dev-browser skill
+- [ ] Verify in browser using dev-browser skill, and figma MCP if appropriate
 
 ### US-003: Add priority selector to task edit
 
@@ -207,7 +217,7 @@ Add priority levels to tasks so users can focus on what matters most. Tasks can 
 - [ ] Shows current priority as selected
 - [ ] Saves immediately on selection change
 - [ ] Typecheck passes
-- [ ] Verify in browser using dev-browser skill
+- [ ] Verify in browser using dev-browser skill, and figma MCP if appropriate
 
 ### US-004: Filter tasks by priority
 
@@ -219,7 +229,7 @@ Add priority levels to tasks so users can focus on what matters most. Tasks can 
 - [ ] Filter persists in URL params
 - [ ] Empty state message when no tasks match filter
 - [ ] Typecheck passes
-- [ ] Verify in browser using dev-browser skill
+- [ ] Verify in browser using dev-browser skill, and figma MCP if appropriate
 
 ## Functional Requirements
 
@@ -240,6 +250,7 @@ Add priority levels to tasks so users can focus on what matters most. Tasks can 
 - Reuse existing badge component with color variants
 - Filter state managed via URL search params
 - Priority stored in database, not computed
+- Update task priority optimistically for better UX
 
 ## Success Metrics
 

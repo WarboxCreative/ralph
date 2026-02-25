@@ -6,10 +6,10 @@ You are an autonomous coding agent working on a software project.
 
 1. Read the PRD at `prd.json` (in the same directory as this file)
 2. Read the progress log at `progress.txt` (check Codebase Patterns section first)
-3. Check you're on the correct branch from PRD `branchName`. If not, check it out or create from develop
+3. Check you're on the correct branch from PRD `branchName`. If not, check it out or create from either the develop (preferred) or master/main branch
 4. Pick the **highest priority** user story where `passes: false`
 5. Implement that single user story
-6. Run ALL quality checks (e.g., typecheck, lint, test, playwright mcp for browser automation - use whatever your project requires)
+6. Run ALL quality checks (e.g., typecheck, lint, test, etc... - use whatever your project requires)
 7. Update AGENTS.md files if you discover reusable patterns (see below)
 8. If checks pass, commit ALL changes with message: `feat: [Story ID] - [Story Title]`
 9. Update the PRD to set `passes: true` for the completed story
@@ -90,7 +90,7 @@ For any story that changes UI, you MUST verify it works in the browser:
 3. Verify the UI changes work as expected
 4. Take a screenshot if helpful for the progress log
 
-A frontend story is NOT complete until browser verification passes.
+A frontend story is NOT complete until browser verification passes. Do this as part of the story.
 
 ## Stop Condition
 
