@@ -19,7 +19,7 @@ cp "$sourceDir/skills/ralph" "$claudeDir/skills" -r
 
 # Copy ralph
 cp "$sourceDir/ralph.sh" "$ralphDir"
-cp "$sourceDir/prompt.md" "$ralphDir"
+cp "$sourceDir/prompt.md" "$ralphDir/CLAUDE.md"
 
 echo "Ralph initialized!"
 echo ""
